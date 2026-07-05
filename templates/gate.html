@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giriş - Dünya Kupası 2026</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="gate-body">
+<div class="ball-bg" aria-hidden="true">
+    {% for i in range(24) %}<span class="ball">⚽</span>{% endfor %}
+</div>
+
+<div class="gate-card">
+    {% if hata %}
+        <h1 class="gate-title error-title">❌ YANLIŞ SEÇİM!</h1>
+        <p class="error-text">Bu kapıdan sadece doğru cevabı bilenler geçebilir...<br>Siteden atılıyorsun 🚪💨</p>
+        <div class="countdown" id="countdown">3</div>
+        <script>
+            let sayi = 3;
+            const el = document.getElementById('countdown');
+            const zamanlayici = setInterval(() => {
+                sayi -= 1;
+                el.textContent = sayi;
+                if (sayi <= 0) {
+                    clearInterval(zamanlayici);
+                    window.location.href = "{{ url_for('gate') }}";
+                }
+            }, 1000);
+        </script>
+    {% else %}
+        <h1 class="gate-title">⚽ Futbolun GOAT'ı Kim?</h1>
+        <p class="gate-sub">Doğru cevabı ver, içeri gir!</p>
+        <form method="POST" class="gate-form">
+            <button type="submit" name="secim" value="ronaldo" class="choice-btn ronaldo">
+                🐐 Ronaldo
+            </button>
+            <button type="submit" name="secim" value="messi" class="choice-btn messi">
+                🐐 Messi
+            </button>
+        </form>
+    {% endif %}
+</div>
+</body>
+</html>

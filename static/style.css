@@ -1,0 +1,279 @@
+:root {
+    --yesil: #0b8f4c;
+    --yesil-koyu: #06542d;
+    --altin: #ffcc00;
+    --kirmizi: #e63946;
+    --beyaz: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--yesil-koyu), var(--yesil));
+    min-height: 100vh;
+    color: #fff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Eğlenceli arka plan: futbol topu deseni (gerçek fotoğraf yerine ikon) --- */
+.ball-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.10;
+}
+.ball-bg .ball {
+    position: absolute;
+    font-size: 3rem;
+    animation: float 14s linear infinite;
+}
+.ball-bg .ball:nth-child(odd) { animation-duration: 18s; }
+.ball-bg .ball:nth-child(3n) { font-size: 2rem; }
+.ball-bg .ball:nth-child(5n) { font-size: 4rem; }
+/* Basit dağılım: nth-child ile farklı konum/gecikme veriyoruz */
+.ball-bg .ball:nth-child(1) { top:5%; left:2%; animation-delay:0s;}
+.ball-bg .ball:nth-child(2) { top:15%; left:20%; animation-delay:1s;}
+.ball-bg .ball:nth-child(3) { top:60%; left:8%; animation-delay:2s;}
+.ball-bg .ball:nth-child(4) { top:80%; left:30%; animation-delay:3s;}
+.ball-bg .ball:nth-child(5) { top:25%; left:45%; animation-delay:4s;}
+.ball-bg .ball:nth-child(6) { top:70%; left:60%; animation-delay:5s;}
+.ball-bg .ball:nth-child(7) { top:10%; left:70%; animation-delay:6s;}
+.ball-bg .ball:nth-child(8) { top:50%; left:85%; animation-delay:7s;}
+.ball-bg .ball:nth-child(9) { top:90%; left:90%; animation-delay:8s;}
+.ball-bg .ball:nth-child(10){ top:35%; left:5%; animation-delay:9s;}
+.ball-bg .ball:nth-child(11){ top:5%; left:55%; animation-delay:10s;}
+.ball-bg .ball:nth-child(12){ top:45%; left:25%; animation-delay:11s;}
+.ball-bg .ball:nth-child(n+13) { top: calc((var(--i, 1) * 7%)); left: calc((var(--i, 1) * 6%)); }
+
+@keyframes float {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-40px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Navbar --- */
+.navbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+}
+.logo { font-size: 1.4rem; font-weight: 800; }
+.logo span { color: var(--altin); }
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+    transition: color .2s;
+}
+.nav-links a:hover { color: var(--altin); }
+.nav-links a.cikis { color: var(--kirmizi); }
+
+/* --- Gate (Giriş) sayfası --- */
+.gate-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.gate-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: pop .4s ease;
+}
+@keyframes pop { from { transform: scale(.85); opacity:0;} to { transform: scale(1); opacity:1;} }
+.gate-title { font-size: 1.8rem; margin-bottom: .5rem; }
+.gate-sub { opacity: .85; margin-bottom: 1.8rem; }
+.gate-form { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.choice-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+.choice-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+.choice-btn.ronaldo { background: var(--altin); color: #222; }
+.choice-btn.messi { background: var(--kirmizi); color: #fff; }
+.error-title { color: var(--kirmizi); }
+.error-text { margin: 1rem 0; line-height: 1.5; }
+.countdown {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--altin);
+}
+
+/* --- Hero --- */
+.hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 2rem 1rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 16px;
+}
+.hero h1 { font-size: 2.2rem; margin-bottom: .5rem; }
+.hero p { opacity: .9; }
+
+/* --- Kartlar / grid --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+@media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+.card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.card h2 { margin-bottom: 1rem; font-size: 1.2rem; }
+
+.match-row {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding: .8rem 1rem;
+    margin-bottom: .6rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    transition: background .2s, transform .15s;
+}
+.match-row:hover { transform: translateX(4px); }
+.upcoming-row { background: rgba(255,204,0,0.12); border-left: 4px solid var(--altin); }
+.played-row { background: rgba(255,255,255,0.08); border-left: 4px solid #4caf50; }
+.match-row .stage { font-size: .75rem; text-transform: uppercase; opacity: .7; letter-spacing: .05em; }
+.match-row .teams { font-weight: 700; }
+.match-row .date { font-size: .8rem; opacity: .75; }
+.empty { opacity: .6; font-style: italic; }
+
+/* --- CTA --- */
+.cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+.btn-primary, .btn-secondary {
+    padding: .9rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .15s;
+}
+.btn-primary { background: var(--altin); color: #222; }
+.btn-secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px); }
+
+/* --- Maçlar sayfası --- */
+.page-title { margin-bottom: 1.2rem; font-size: 1.8rem; }
+.filters { display: flex; gap: .6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.filter-btn {
+    padding: .5rem 1.2rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .2s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--altin); color: #222; }
+
+/* --- Maç detay --- */
+.back-link { color: #fff; opacity: .8; text-decoration: none; display: inline-block; margin-bottom: 1rem; }
+.detail-card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+}
+.stage-badge {
+    display: inline-block;
+    background: var(--altin);
+    color: #222;
+    padding: .3rem 1rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.detail-teams { font-size: 1.6rem; margin-bottom: .5rem; }
+.detail-score { color: var(--altin); margin: 0 .8rem; font-size: 2rem; }
+.detail-score.vs { color: #fff; opacity: .7; font-size: 1.2rem; }
+.detail-meta { opacity: .8; margin-bottom: 1.5rem; }
+.summary-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: left;
+    margin-top: 1rem;
+}
+.summary-box h3 { margin-bottom: .5rem; }
+
+/* --- İstatistikler --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+@media (max-width: 700px) { .stats-grid { grid-template-columns: 1fr; } }
+.stat-box {
+    background: rgba(0,0,0,0.25);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+}
+.stat-number { font-size: 2.2rem; font-weight: 800; color: var(--altin); }
+.stat-label { opacity: .85; margin-top: .3rem; }
+.rank-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.rank-num {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--altin); color: #222; border-radius: 50%;
+    font-weight: 700; font-size: .85rem;
+}
+.rank-team { flex: 1; font-weight: 600; }
+.rank-goals { opacity: .85; }
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 1.5rem;
+    opacity: .6;
+    font-size: .85rem;
+}

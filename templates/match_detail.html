@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ mac['home_team'] }} - {{ mac['away_team'] }}{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('maclar') }}" class="back-link">← Maçlara dön</a>
+
+<div class="detail-card">
+    <span class="stage-badge">{{ mac['stage'] }}</span>
+    <h1 class="detail-teams">
+        {{ mac['home_team'] }}
+        {% if mac['status'] == 'played' %}
+            <span class="detail-score">{{ mac['home_score'] }} - {{ mac['away_score'] }}</span>
+        {% else %}
+            <span class="detail-score vs">vs</span>
+        {% endif %}
+        {{ mac['away_team'] }}
+    </h1>
+    <p class="detail-meta">📅 {{ mac['match_date'] }} &nbsp;|&nbsp; 🏟️ {{ mac['venue'] }}</p>
+
+    {% if mac['summary'] %}
+    <div class="summary-box">
+        <h3>📝 Maç Özeti</h3>
+        <p>{{ mac['summary'] }}</p>
+    </div>
+    {% elif mac['status'] == 'upcoming' %}
+    <div class="summary-box">
+        <p>Bu maç henüz oynanmadı. Heyecan başlamak üzere! ⏳</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Maçlar - Dünya Kupası 2026{% endblock %}
+{% block content %}
+
+<h1 class="page-title">⚽ Tüm Maçlar</h1>
+
+<div class="filters">
+    <a href="{{ url_for('maclar', durum='hepsi') }}" class="filter-btn {% if filtre=='hepsi' %}active{% endif %}">Hepsi</a>
+    <a href="{{ url_for('maclar', durum='oynanan') }}" class="filter-btn {% if filtre=='oynanan' %}active{% endif %}">Oynanan</a>
+    <a href="{{ url_for('maclar', durum='yaklasan') }}" class="filter-btn {% if filtre=='yaklasan' %}active{% endif %}">Yaklaşan</a>
+</div>
+
+<div class="match-list">
+    {% for m in maclar %}
+    <a href="{{ url_for('mac_detay', mac_id=m['id']) }}" class="match-row {{ 'played-row' if m['status']=='played' else 'upcoming-row' }}">
+        <span class="stage">{{ m['stage'] }}</span>
+        <span class="teams">
+            {% if m['status'] == 'played' %}
+                {{ m['home_team'] }} <b>{{ m['home_score'] }} - {{ m['away_score'] }}</b> {{ m['away_team'] }}
+            {% else %}
+                {{ m['home_team'] }} vs {{ m['away_team'] }}
+            {% endif %}
+        </span>
+        <span class="date">{{ m['match_date'] }} • {{ m['venue'] }}</span>
+    </a>
+    {% else %}
+    <p class="empty">Kayıt bulunamadı.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

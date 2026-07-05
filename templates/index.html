@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa - Dünya Kupası 2026{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <h1>Hoşgeldin Şampiyon! 🏆</h1>
+    <p>2026 Dünya Kupası'nı buradan takip et — geçmiş sonuçlar, gelecek maçlar ve istatistikler tek yerde.</p>
+</section>
+
+<section class="grid-2">
+    <div class="card">
+        <h2>📅 Yaklaşan Maçlar</h2>
+        {% for m in yaklasan %}
+        <a href="{{ url_for('mac_detay', mac_id=m['id']) }}" class="match-row upcoming-row">
+            <span class="stage">{{ m['stage'] }}</span>
+            <span class="teams">{{ m['home_team'] }} vs {{ m['away_team'] }}</span>
+            <span class="date">{{ m['match_date'] }}</span>
+        </a>
+        {% else %}
+        <p class="empty">Şu an planlanmış maç bulunmuyor.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>🏁 Son Sonuçlar</h2>
+        {% for m in son_sonuclar %}
+        <a href="{{ url_for('mac_detay', mac_id=m['id']) }}" class="match-row played-row">
+            <span class="stage">{{ m['stage'] }}</span>
+            <span class="teams">{{ m['home_team'] }} {{ m['home_score'] }} - {{ m['away_score'] }} {{ m['away_team'] }}</span>
+            <span class="date">{{ m['match_date'] }}</span>
+        </a>
+        {% else %}
+        <p class="empty">Henüz oynanmış maç yok.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="cta">
+    <a href="{{ url_for('maclar') }}" class="btn-primary">Tüm Maçları Gör</a>
+    <a href="{{ url_for('istatistikler') }}" class="btn-secondary">İstatistiklere Bak</a>
+</section>
+
+{% endblock %}

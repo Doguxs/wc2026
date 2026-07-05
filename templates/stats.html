@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}İstatistikler - Dünya Kupası 2026{% endblock %}
+{% block content %}
+
+<h1 class="page-title">📊 İstatistikler</h1>
+
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-number">{{ toplam_mac }}</div>
+        <div class="stat-label">Oynanan Maç</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">{{ toplam_gol }}</div>
+        <div class="stat-label">Toplam Gol</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">{{ ortalama_gol }}</div>
+        <div class="stat-label">Maç Başına Ortalama Gol</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🥇 En Çok Gol Atan 5 Takım</h2>
+    {% for takim, gol in en_golcu_5 %}
+    <div class="rank-row">
+        <span class="rank-num">{{ loop.index }}</span>
+        <span class="rank-team">{{ takim }}</span>
+        <span class="rank-goals">{{ gol }} gol</span>
+    </div>
+    {% else %}
+    <p class="empty">Henüz veri yok.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dünya Kupası 2026{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="ball-bg" aria-hidden="true">
+    {% for i in range(24) %}<span class="ball">⚽</span>{% endfor %}
+</div>
+
+{% if session.get('dogru_giris') %}
+<nav class="navbar">
+    <div class="logo">🏆 WC<span>2026</span></div>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Ana Sayfa</a>
+        <a href="{{ url_for('maclar') }}">Maçlar</a>
+        <a href="{{ url_for('istatistikler') }}">İstatistikler</a>
+        <a href="{{ url_for('cikis') }}" class="cikis">Çıkış</a>
+    </div>
+</nav>
+{% endif %}
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>⚽ Kişisel Dünya Kupası Takip Sitesi • 2026 • Flask ile yapıldı</p>
+</footer>
+</body>
+</html>
